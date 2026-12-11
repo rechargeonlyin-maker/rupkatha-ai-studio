@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rupkatha AI Studio</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">✦</span><div><b>RUPKATHA</b><small>AI STUDIO</small></div></div><span class="pill">BETA</span></header>
+<nav class="nav">
+<button class="navbtn active" data-page="studio">Video Studio</button>
+<button class="navbtn" data-page="library">Character Library</button>
+<button class="navbtn" data-page="create">Create Character</button>
+</nav>
+<main>
+<section id="studio" class="page active">
+<div class="heading"><span class="eyebrow">CREATE YOUR VIDEO</span><h1>Choose Your Character</h1><p>Select a saved identity or upload a new character image.</p></div>
+<div class="choice-grid">
+<article class="panel choice selected" id="savedChoice">
+<div class="panel-title"><span class="roundicon">♙</span><div><h2>Saved Character</h2><p>Use a profile from your library</p></div><span class="radio on"></span></div>
+<div id="savedPicker" class="saved-picker"><div class="empty">Loading saved characters…</div></div>
+</article>
+<article class="panel choice" id="uploadChoice">
+<div class="panel-title"><span class="roundicon">＋</span><div><h2>Upload New Image</h2><p>Use a one-time character image</p></div><span class="radio"></span></div>
+<label class="drop" for="oneImage"><span class="uploadicon">⇧</span><b>Choose Character Image</b><small>JPG, PNG or WEBP</small><input id="oneImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div id="onePreview" class="preview"></div>
+</article>
+</div>
+<article class="panel video-panel"><div class="panel-title"><span class="roundicon">▶</span><div><h2>Reference Video</h2><p>Upload the movement you want to transfer</p></div></div>
+<label class="drop wide" for="refVideo"><span class="uploadicon">⇧</span><b>Upload Reference Video</b><small>MP4, MOV or WEBM</small><input id="refVideo" type="file" accept="video/mp4,video/quicktime,video/webm"></label><div id="videoName" class="file-name"></div>
+<div class="actions"><button class="primary" id="generate">Generate Video <span>→</span></button></div><div id="status" class="status"></div>
+</article>
+</section>
+<section id="library" class="page"><div class="heading"><span class="eyebrow">YOUR CHARACTERS</span><h1>Character Library</h1><p>Saved profiles and identity references.</p></div><div id="libraryGrid" class="library-grid"></div><button class="primary" data-goto="create">＋ Create Character</button></section>
+<section id="create" class="page"><div class="heading"><span class="eyebrow">IDENTITY PROFILE</span><h1>Create Character</h1><p>Save a reusable identity profile with up to eight reference images.</p></div>
+<form id="characterForm" class="panel form">
+<label>Character Name<input name="name" required placeholder="e.g. Rupkatha Bose"></label>
+<label>Identity Lock Prompt<textarea name="prompt" rows="9" required placeholder="Describe the permanent facial identity, complexion, skin texture, body proportions and identity priorities…"></textarea></label>
+<div class="upload-head"><b>Character Reference Images</b><span id="imageCount">0 / 8</span></div>
+<label class="drop wide" for="profileImages"><span class="uploadicon">＋</span><b>Add reference images</b><small>JPG, PNG or WEBP · Maximum 8 images</small><input id="profileImages" name="images" type="file" accept="image/png,image/jpeg,image/webp" multiple required></label>
+<div id="profilePreviews" class="thumbs"></div>
+<button class="primary" type="submit">Save Character Profile</button><div id="formStatus" class="status"></div>
+</form></section>
+</main>
+<footer>RUPKATHA AI STUDIO <span>·</span> Mobile-first character workflow</footer>
+<script src="/static/app.js"></script>
+</body></html>
